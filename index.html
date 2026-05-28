@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Landing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="item">Мон–Пт: 08:00–18:00</div>
+        <div class="item">E: info@example.com</div>
+        <div class="item">Т: +7 (999) 123-45-67</div>
+    </div>
+
+    <header class="nav">
+        <div class="logo">
+            <img src="img/fulllogo.png" alt="" class="mark">
+            <!-- <div class="mark" aria-hidden="true"></div>
+            <div>РОДОС</div> -->
+        </div>
+        <nav class="menu" aria-label="Главное меню">
+            <a href="#">О компании</a>
+            <a href="#">Подрядное дробление</a>
+            <a href="#">Аренда спецтехники</a>
+            <a href="#">Условия аренды</a>
+            <a href="#">Контакты</a>
+        </nav>
+        <div class="right">
+            <!-- <div class="phone">+7 (999) 123-45-67</div> -->
+            <!-- <button class="btn-ghost" id="openBtn" title="Открыть окно">+</button> -->
+            <button class="btn-ghost">Заказать звонок</button>
+        </div>
+    </header>
+
+    <section class="hero" role="banner">
+        <div class="container">
+            <div class="hero-content">
+
+                <h1 class="h1">Аренда дробильно-сортировочного оборудования — <br>
+                    <span class="accent">подрядное дробление</span>
+                </h1>
+                <!-- <div class="eyebrow">Современный автопарк, соответствующий всем регламентам Ростехнадзора</div> -->
+                <p class="lead">Современный автопарк, соответствующий всем регламентам Ростехнадзора</p>
+                <div class="cta">
+                    <a class="btn-primary" href="#">Подобрать технику</a>
+                    <button class="btn-primary chat-btn" id="openBtn" >Попробуйте чат бот</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pager" aria-hidden="true">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </section>
+
+    <main>
+
+    </main>
+
+    <!-- <button class="float-btn" id="openBtn" aria-haspopup="dialog" aria-controls="iframeModal"
+        title="Открыть окно">+</button> -->
+
+    <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal" id="iframeModal">
+            <header>
+                <button class="close-btn" id="closeBtn" aria-label="Закрыть">&times;</button>
+            </header>
+            <!-- Замените src на нужный URL -->
+            <iframe id="modalIframe" src="https://chat-bot-for-site-c-diplomaoma.vercel.app/"
+                title="Встроенный контент"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const backdrop = document.getElementById('backdrop');
+        const closeBtn = document.getElementById('closeBtn');
+        const iframe = document.getElementById('modalIframe');
+
+        // Открыть модал
+        openBtn.addEventListener('click', () => {
+            backdrop.classList.add('active');
+            backdrop.setAttribute('aria-hidden', 'false');
+            // По желанию: ленивый загруз iframe (если src пуст)
+            // iframe.src = iframe.dataset.src;
+            document.body.style.overflow = 'hidden'; // блокируем прокрутку страницы
+        });
+
+        // Закрыть модал
+        const closeModal = () => {
+            backdrop.classList.remove('active');
+            backdrop.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            // По желанию: снять src чтобы остановить видео/загрузку
+            // iframe.src = 'about:blank';
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+
+        // Закрыть по клику фона
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+        });
+
+        // Закрыть по Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && backdrop.classList.contains('active')) closeModal();
+        });
+    </script>
+</body>
+
+</html>
